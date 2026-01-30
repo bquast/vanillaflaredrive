@@ -27,8 +27,7 @@ export async function onRequestPost(context) {
     return new Response('No file uploaded', { status: 400 });
   }
 
-  // Save to R2
-  // We use the filename as the key
+  // Save to R2 using the filename as the key
   await env.MY_BUCKET.put(file.name, file.stream(), {
     httpMetadata: {
       contentType: file.type,
