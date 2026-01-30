@@ -27,7 +27,6 @@ loginForm.addEventListener('submit', async (e) => {
     // Create Base64 string for Basic Auth
     const creds = btoa(`${user}:${pass}`);
     
-    // Verify credentials by trying to fetch list
     try {
         const res = await fetch('/api/files', {
             headers: { 'Authorization': `Basic ${creds}` }
@@ -35,6 +34,10 @@ loginForm.addEventListener('submit', async (e) => {
 
         if (res.ok) {
             localStorage.setItem('site_creds', creds);
+            
+            // SET COOKIE: Allows direct browser access to files (valid 1 day)
+            document.cookie = `app_auth=${creds}; path=/; max-age=86400; SameSite=Lax; Secure`;
+            
             showApp();
         } else {
             loginError.textContent = "Invalid credentials";
@@ -45,9 +48,15 @@ loginForm.addEventListener('submit', async (e) => {
 });
 
 document.getElementById('logout-btn').addEventListener('click', () => {
-    localStorage.removeItem('site_creds');
-    location.reload();
+    logout();
 });
+
+function logout() {
+    localStorage.removeItem('site_creds');
+    // CLEAR COOKIE
+    document.cookie = "app_auth=; path=/; max-age=0; SameSite=Lax; Secure";
+    location.reload();
+}
 
 function showApp() {
     loginView.classList.add('hidden');
@@ -60,7 +69,7 @@ function showApp() {
 async function fetchFiles() {
     try {
         const res = await fetch('/api/files', { headers: getAuthHeader() });
-        if (res.status === 401 || res.status === 403) return logout(); // Token expired/invalid
+        if (res.status === 401 || res.status === 403) return logout(); 
         
         const files = await res.json();
         renderFiles(files);
@@ -79,19 +88,18 @@ function renderFiles(files) {
 
     files.forEach(file => {
         const row = document.createElement('tr');
-        
-        // Format Date
         const date = new Date(file.uploaded).toLocaleString();
-        
-        // Format Size
         const size = (file.size / 1024).toFixed(2) + ' KB';
+
+        // Encode the key to handle spaces and special chars safely in URL
+        const safeKey = encodeURIComponent(file.key);
 
         row.innerHTML = `
             <td>${file.key}</td>
             <td>${size}</td>
             <td>${date}</td>
             <td>
-                <a href="/api/files/${encodeURIComponent(file.key)}" target="_blank" class="action-btn">Download</a>
+                <a href="/api/files/${safeKey}" target="_blank" class="action-btn">Download</a>
                 <span class="action-btn delete-btn" onclick="deleteFile('${file.key}')">Delete</span>
             </td>
         `;
@@ -117,8 +125,8 @@ uploadBtn.addEventListener('click', async () => {
         });
 
         if (res.ok) {
-            fileInput.value = ''; // Clear input
-            fetchFiles(); // Refresh list
+            fileInput.value = ''; 
+            fetchFiles(); 
         } else {
             alert("Upload failed");
         }
@@ -130,10 +138,11 @@ uploadBtn.addEventListener('click', async () => {
     }
 });
 
-// Expose delete function to window for the inline onclick handler
 window.deleteFile = async (key) => {
     if (!confirm(`Delete ${key}?`)) return;
 
+    // Double encodeURIComponent might be needed for very complex keys, but single is usually fine
+    // if using fetch.
     try {
         const res = await fetch(`/api/files/${encodeURIComponent(key)}`, {
             method: 'DELETE',
@@ -149,8 +158,3 @@ window.deleteFile = async (key) => {
         console.error(err);
     }
 };
-
-function logout() {
-    localStorage.removeItem('site_creds');
-    location.reload();
-}

@@ -4,26 +4,39 @@ export async function onRequest(context) {
 
   // Only protect /api/ routes
   if (url.pathname.startsWith('/api/')) {
-    const authHeader = request.headers.get('Authorization');
+    let authString = null;
 
-    if (!authHeader) {
+    // 1. Try Authorization Header (used by the App UI)
+    const authHeader = request.headers.get('Authorization');
+    if (authHeader) {
+      authString = authHeader.split(' ')[1];
+    }
+
+    // 2. Try Cookie (used by Browser Direct Links/Downloads)
+    if (!authString) {
+      const cookieHeader = request.headers.get('Cookie');
+      if (cookieHeader && cookieHeader.includes('app_auth=')) {
+        // Extract the value of 'app_auth'
+        const match = cookieHeader.match(/app_auth=([^;]+)/);
+        if (match) authString = match[1];
+      }
+    }
+
+    if (!authString) {
       return new Response('Unauthorized', { status: 401 });
     }
 
-    // Decode Base64 "Basic user:pass"
-    const base64Credentials = authHeader.split(' ')[1];
-    if (!base64Credentials) {
-      return new Response('Bad Credentials', { status: 401 });
-    }
+    // Validate Credentials
+    try {
+      const [user, pass] = atob(authString).split(':');
 
-    const [user, pass] = atob(base64Credentials).split(':');
-
-    // Compare with Environment Variables
-    if (user !== env.APP_USERNAME || pass !== env.APP_PASSWORD) {
-      return new Response('Forbidden', { status: 403 });
+      if (user !== env.APP_USERNAME || pass !== env.APP_PASSWORD) {
+        return new Response('Forbidden', { status: 403 });
+      }
+    } catch (e) {
+      return new Response('Invalid Credentials', { status: 400 });
     }
   }
 
-  // Proceed to the actual function
   return next();
 }
