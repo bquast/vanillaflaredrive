@@ -1,3 +1,4 @@
+/* --- Global & Reset --- */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: #f4f4f5;
@@ -10,11 +11,12 @@ body {
 .hidden { display: none !important; }
 .error { color: red; margin-top: 10px; font-size: 0.9em; }
 
-/* Login View */
+/* --- Login View --- */
 #login-view {
     height: 100vh;
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 
 .card {
@@ -34,6 +36,7 @@ input {
     box-sizing: border-box;
 }
 
+/* --- Buttons --- */
 button {
     background-color: #0070f3;
     color: white;
@@ -43,14 +46,27 @@ button {
     cursor: pointer;
     font-weight: bold;
     width: 100%;
+    font-size: 14px;
 }
 
 button:hover { background-color: #005bb5; }
 
-/* App View */
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background-color: #eaeaea;
+    color: #333;
+}
+
+button.secondary:hover { background-color: #ddd; }
+
+/* --- App Layout --- */
 #app-view {
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
     padding: 20px;
 }
 
@@ -61,43 +77,202 @@ header {
     margin-bottom: 20px;
 }
 
-header button { width: auto; background-color: #666; }
-
-.upload-section {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
 }
 
-#file-input { border: none; }
-#upload-btn { width: auto; }
+header button {
+    width: auto;
+    background-color: #666;
+}
+
+/* --- Toolbar & Breadcrumbs --- */
+.toolbar {
+    background: white;
+    padding: 15px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.breadcrumbs {
+    flex-grow: 1;
+    font-weight: 500;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.breadcrumb-item {
+    cursor: pointer;
+    color: #0070f3;
+}
+
+.breadcrumb-item:hover { text-decoration: underline; }
+
+.current-path {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Upload & Folder Buttons */
+#new-folder-btn {
+    width: auto;
+    background-color: #28a745; /* Green for add */
+}
+#new-folder-btn:hover { background-color: #218838; }
+
+#file-input { display: none; } /* Hide the raw file input */
+
+.upload-label {
+    background-color: #0070f3;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    display: inline-block;
+}
+.upload-label:hover { background-color: #005bb5; }
+
+/* --- File Table --- */
+.file-list-container {
+    background: white;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden; /* Clips corners */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
 
 table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
 }
 
 th, td {
     padding: 12px 15px;
     text-align: left;
     border-bottom: 1px solid #eee;
+    vertical-align: middle;
 }
 
-th { background-color: #fafafa; font-weight: 600; }
+th {
+    background-color: #fafafa;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Thumbnails & Icons */
+.thumbnail-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    vertical-align: middle;
+    border: 1px solid #eee;
+}
+
+/* File/Folder Names */
+.file-name {
+    font-weight: 500;
+    cursor: pointer;
+    color: #333;
+}
+.file-name:hover { color: #0070f3; }
+
+.folder-name {
+    color: #0070f3;
+    font-weight: bold;
+    cursor: pointer;
+}
+.folder-name:hover { text-decoration: underline; }
+
+/* Action Buttons (Download, Edit, Delete) */
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
 
 .action-btn {
     text-decoration: none;
-    color: #0070f3;
-    margin-right: 10px;
+    color: #666;
     cursor: pointer;
-    font-size: 0.9em;
+    font-size: 0.85em;
+    font-weight: 500;
 }
+.action-btn:hover { color: #0070f3; }
 
 .delete-btn { color: #e00; }
+.delete-btn:hover { color: red; text-decoration: underline; }
+
+/* --- Editor Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.modal {
+    background: white;
+    width: 80%;
+    height: 80%;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #333;
+}
+
+#editor-textarea {
+    flex-grow: 1;
+    width: 100%;
+    resize: none;
+    border: 1px solid #ddd;
+    padding: 15px;
+    font-family: "Menlo", "Monaco", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#editor-textarea:focus {
+    border-color: #0070f3;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-footer button {
+    width: auto;
+    padding: 10px 20px;
+}
