@@ -9,7 +9,7 @@ body {
 }
 
 .hidden { display: none !important; }
-.error { color: red; margin-top: 10px; font-size: 0.9em; }
+.error { color: #d32f2f; margin-top: 10px; font-size: 0.9em; text-align: center; }
 
 /* --- Login View --- */
 #login-view {
@@ -17,124 +17,115 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
 }
 
 .card {
     background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    width: 300px;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
 }
+
+.card h2 { margin-top: 0; margin-bottom: 1.5rem; color: #111; }
 
 input {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
     box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.2s;
 }
+
+input:focus { border-color: #0070f3; outline: none; }
 
 /* --- Buttons --- */
 button {
     background-color: #0070f3;
     color: white;
     border: none;
-    padding: 10px 15px;
-    border-radius: 4px;
+    padding: 12px 15px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 600;
     width: 100%;
-    font-size: 14px;
+    font-size: 16px;
+    transition: background-color 0.2s;
 }
 
 button:hover { background-color: #005bb5; }
-
-button:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-}
+button:disabled { background-color: #a0c9f0; cursor: wait; }
 
 button.secondary {
-    background-color: #eaeaea;
-    color: #333;
+    background-color: #f3f4f6;
+    color: #374151;
 }
-
-button.secondary:hover { background-color: #ddd; }
+button.secondary:hover { background-color: #e5e7eb; }
 
 /* --- App Layout --- */
 #app-view {
     width: 100%;
     max-width: 900px;
-    padding: 20px;
+    padding: 40px 20px;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 1.5rem;
-}
-
-header button {
-    width: auto;
-    background-color: #666;
-}
+header h1 { margin: 0; font-size: 1.5rem; color: #111; }
+header button { width: auto; background-color: #4b5563; font-size: 14px; padding: 8px 16px; }
+header button:hover { background-color: #374151; }
 
 /* --- Toolbar & Breadcrumbs --- */
 .toolbar {
     background: white;
-    padding: 15px;
+    padding: 12px 20px;
     border-radius: 8px 8px 0 0;
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: center;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #f3f4f6;
 }
 
 .breadcrumbs {
     flex-grow: 1;
     font-weight: 500;
-    color: #666;
-    font-size: 0.95rem;
+    color: #6b7280;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.breadcrumb-item {
-    cursor: pointer;
-    color: #0070f3;
-}
-
+.breadcrumb-item { cursor: pointer; color: #0070f3; }
 .breadcrumb-item:hover { text-decoration: underline; }
+.current-path { color: #111; font-weight: 600; }
 
-.current-path {
-    color: #333;
-    font-weight: 600;
-}
+#new-folder-btn { width: auto; background-color: #10b981; font-size: 13px; padding: 8px 12px; }
+#new-folder-btn:hover { background-color: #059669; }
 
-/* Upload & Folder Buttons */
-#new-folder-btn {
-    width: auto;
-    background-color: #28a745; /* Green for add */
-}
-#new-folder-btn:hover { background-color: #218838; }
-
-#file-input { display: none; } /* Hide the raw file input */
+#file-input { display: none; }
 
 .upload-label {
     background-color: #0070f3;
     color: white;
-    padding: 10px 15px;
-    border-radius: 4px;
+    padding: 8px 12px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: bold;
-    font-size: 14px;
+    font-weight: 600;
+    font-size: 13px;
     display: inline-block;
+    transition: background-color 0.2s;
 }
 .upload-label:hover { background-color: #005bb5; }
 
@@ -142,137 +133,113 @@ header button {
 .file-list-container {
     background: white;
     border-radius: 0 0 8px 8px;
-    overflow: hidden; /* Clips corners */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
+table { width: 100%; border-collapse: collapse; }
 
 th, td {
-    padding: 12px 15px;
+    padding: 12px 20px;
     text-align: left;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #f3f4f6;
     vertical-align: middle;
 }
 
 th {
-    background-color: #fafafa;
+    background-color: #f9fafb;
     font-weight: 600;
-    color: #555;
-    font-size: 0.9em;
+    color: #4b5563;
+    font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.05em;
 }
 
-/* Thumbnails & Icons */
+/* Icons & Previews */
 .thumbnail-img {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     object-fit: cover;
     border-radius: 4px;
-    vertical-align: middle;
-    border: 1px solid #eee;
+    border: 1px solid #e5e7eb;
+    background: #f3f4f6;
 }
 
 /* File/Folder Names */
-.file-name {
-    font-weight: 500;
-    cursor: pointer;
-    color: #333;
-}
+.file-name { font-weight: 500; color: #111; cursor: pointer; font-size: 14px; }
 .file-name:hover { color: #0070f3; }
 
-.folder-name {
-    color: #0070f3;
-    font-weight: bold;
-    cursor: pointer;
-}
+.folder-name { color: #0070f3; font-weight: 700; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 6px; }
 .folder-name:hover { text-decoration: underline; }
 
-/* Action Buttons (Download, Edit, Delete) */
-.actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
+.size-col { color: #6b7280; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* Actions */
+.actions { display: flex; gap: 12px; align-items: center; }
 
 .action-btn {
     text-decoration: none;
-    color: #666;
+    color: #4b5563;
     cursor: pointer;
-    font-size: 0.85em;
+    font-size: 13px;
     font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.1s;
 }
-.action-btn:hover { color: #0070f3; }
+.action-btn:hover { background-color: #f3f4f6; color: #111; }
 
-.delete-btn { color: #e00; }
-.delete-btn:hover { color: red; text-decoration: underline; }
+.delete-btn { color: #ef4444; }
+.delete-btn:hover { background-color: #fef2f2; color: #dc2626; }
 
 /* --- Editor Modal --- */
 .modal-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(4px);
 }
 
 .modal {
     background: white;
-    width: 80%;
-    height: 80%;
-    border-radius: 8px;
+    width: 90%; height: 85%;
+    max-width: 800px;
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
 }
 
 .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    font-weight: bold;
-    font-size: 1.2em;
-    color: #333;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #111;
 }
 
 #editor-textarea {
     flex-grow: 1;
     width: 100%;
     resize: none;
-    border: 1px solid #ddd;
-    padding: 15px;
-    font-family: "Menlo", "Monaco", "Courier New", monospace;
+    border: 1px solid #e5e7eb;
+    padding: 16px;
+    font-family: "Menlo", "Consolas", monospace;
     font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-    border-radius: 4px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    border-radius: 8px;
     outline: none;
-    box-sizing: border-box;
 }
+#editor-textarea:focus { border-color: #0070f3; }
 
-#editor-textarea:focus {
-    border-color: #0070f3;
-}
-
-.modal-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.modal-footer button {
-    width: auto;
-    padding: 10px 20px;
-}
+.modal-footer { display: flex; justify-content: flex-end; gap: 12px; }
+.modal-footer button { width: auto; padding: 10px 20px; }

@@ -6,17 +6,16 @@ export async function onRequest(context) {
   if (url.pathname.startsWith('/api/')) {
     let authString = null;
 
-    // 1. Try Authorization Header (used by the App UI)
+    // 1. Try Authorization Header (App)
     const authHeader = request.headers.get('Authorization');
-    if (authHeader) {
+    if (authHeader && authHeader.startsWith('Basic ')) {
       authString = authHeader.split(' ')[1];
     }
 
-    // 2. Try Cookie (used by Browser Direct Links/Downloads)
+    // 2. Try Cookie (Browser / Direct Links)
     if (!authString) {
       const cookieHeader = request.headers.get('Cookie');
-      if (cookieHeader && cookieHeader.includes('app_auth=')) {
-        // Extract the value of 'app_auth'
+      if (cookieHeader) {
         const match = cookieHeader.match(/app_auth=([^;]+)/);
         if (match) authString = match[1];
       }
@@ -26,15 +25,18 @@ export async function onRequest(context) {
       return new Response('Unauthorized', { status: 401 });
     }
 
-    // Validate Credentials
     try {
-      const [user, pass] = atob(authString).split(':');
+      // Decode Base64 safely
+      const decoded = atob(authString);
+      const [user, pass] = decoded.split(':');
 
+      // Check Environment Variables
       if (user !== env.APP_USERNAME || pass !== env.APP_PASSWORD) {
-        return new Response('Forbidden', { status: 403 });
+        return new Response('Forbidden: Wrong Credentials', { status: 403 });
       }
     } catch (e) {
-      return new Response('Invalid Credentials', { status: 400 });
+      // Return 401 instead of 400 to prompt re-login nicely
+      return new Response('Invalid Auth Format', { status: 401 });
     }
   }
 
